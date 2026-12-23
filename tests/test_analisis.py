@@ -93,20 +93,30 @@ class Analisis(ConTema):
 
     @unittest.skipUnless(os.getenv("PRUEBA_IA") == "1", "Requiere Ollama")
     def test_con_la_ia(self):
+        casos = [
+            (
+                ["Informes > Exportar > PDF", "Informe PDF generado correctamente"],
+                "[00:00-00:02] En Informes elegimos Exportar y seleccionamos el formato PDF.\n"
+                "[00:02-00:04] Confirmamos que aparece el mensaje de informe generado correctamente.",
+            ),
+            (
+                ["Reports > Export > PDF", "PDF report created successfully"],
+                "[00:00-00:02] In Reports we choose Export and select the PDF format.\n"
+                "[00:02-00:04] We check that the message says the report was created successfully.",
+            ),
+        ]
         carpeta = comun.material("Demo", "v1")
-        for n, texto in enumerate(["Informes > Exportar > PDF", "Informe PDF generado correctamente"], 1):
-            img = Image.new("RGB", (640, 360), "white")
-            ImageDraw.Draw(img).text((20, 80), texto, fill="black", font_size=26)
-            img.save(carpeta / "frames" / f"f_{n:05d}.jpg")
-        (carpeta / "transcripcion.txt").write_text(
-            "[00:00-00:02] En Informes elegimos Exportar y seleccionamos el formato PDF.\n"
-            "[00:02-00:04] Confirmamos que aparece el mensaje de informe generado correctamente.",
-            encoding="utf-8",
-        )
-        for idioma in comun.IDIOMAS:
-            r = analisis.analizar_videos("Demo", "v1", "Infraestructura", nada, idioma)["v1"]
-            self.assertTrue(r["procesos"][0]["pasos"])
-            self.assertEqual(analisis.en_espanol(r), idioma == "es")
+        for pantallas, narracion in casos:
+            for n, texto in enumerate(pantallas, 1):
+                img = Image.new("RGB", (640, 360), "white")
+                ImageDraw.Draw(img).text((20, 80), texto, fill="black", font_size=26)
+                img.save(carpeta / "frames" / f"f_{n:05d}.jpg")
+            (carpeta / "transcripcion.txt").write_text(narracion, encoding="utf-8")
+            for idioma in comun.IDIOMAS:
+                with self.subTest(pantallas=pantallas, idioma=idioma):
+                    r = analisis.analizar_videos("Demo", "v1", "Infraestructura", nada, idioma)["v1"]
+                    self.assertTrue(r["procesos"][0]["pasos"])
+                    self.assertEqual(analisis.en_espanol(r), idioma == "es")
 
 
 if __name__ == "__main__":

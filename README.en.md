@@ -54,7 +54,7 @@ OCR does not catch everything. That is why the manual is not built until you mar
 
 ![The panel, half in light mode and half in dark mode](docs/capturas/modos.en.webp)
 
-Each manual can be written in Spanish or English, whatever language the panel is in. Transcription expects Spanish audio.
+Each manual can be written in Spanish or English, whatever language the panel is in. The audio can be in Spanish or English: the program detects it by itself.
 
 ## What it is built with
 

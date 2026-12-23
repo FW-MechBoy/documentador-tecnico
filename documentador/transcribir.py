@@ -52,7 +52,18 @@ def palabras(segs, desde=0.0):
     return [P(w.start + desde, w.end + desde, w.word) for s in segs for w in s.words or []]
 
 
-def completar(model, samples, pals):
+def detectar(model, samples):
+    """Español o inglés, según los primeros minutos con voz."""
+    voz = [samples[v["start"] : v["end"]] for v in get_speech_timestamps(samples, VadOptions(**VAD))]
+    if not voz:
+        return "es"
+    junto, tramo = np.concatenate(voz)[: 150 * 16000], 30 * 16000
+    ingles = [dict(model.detect_language(junto[i : i + tramo])[2])["en"] for i in range(0, len(junto), tramo)]
+    # Medido: el español promedia menos de 0,05 y el inglés con mucho acento, 0,4. Por mayoría, ese acento pasa por español.
+    return "en" if np.mean(ingles) > 0.25 else "es"
+
+
+def completar(model, samples, pals, idioma):
     """Con el texto de ejemplo Whisper a veces saltea ventanas enteras: vuelve a pasar cada tramo con voz que quedó sin texto."""
     voz = [(v["start"] / 16000, v["end"] / 16000) for v in get_speech_timestamps(samples, VadOptions(**VAD))]
     cortes = [0.0] + [x for w in pals for x in (w.start, w.end)] + [len(samples) / 16000]
@@ -61,10 +72,10 @@ def completar(model, samples, pals):
         if b - a < 3 or sum(max(0, min(b, y) - max(a, x)) for x, y in voz) < 1.5:
             continue
         clip, mejor = samples[int(a * 16000) : int(b * 16000)], []
-        for guia in (ESTILO, None):
+        for guia in (ESTILO, None) if idioma == "es" else (None,):
             segs, _ = model.transcribe(
                 clip,
-                language="es",
+                language=idioma,
                 vad_filter=True,
                 vad_parameters=VAD,
                 beam_size=5,
@@ -107,17 +118,19 @@ def oraciones(pals):
 
 def run(samples, device, compute):
     model = WhisperModel(MODELO, device=device, compute_type=compute, local_files_only=True)
+    idioma = detectar(model, samples)
+    print("Audio en inglés." if idioma == "en" else "Audio en español.", flush=True)
     segs, info = model.transcribe(
         samples,
-        language="es",
+        language=idioma,
         vad_filter=True,
         vad_parameters=VAD,
         beam_size=5,
         condition_on_previous_text=False,
-        hotwords=ESTILO,
+        hotwords=ESTILO if idioma == "es" else None,  # el inglés ya sale bien puntuado, y con un ejemplo inventa frases
         word_timestamps=True,
     )
-    return oraciones(completar(model, samples, palabras(segs))), info
+    return oraciones(completar(model, samples, palabras(segs), idioma)), info
 
 
 def transcribir(audio, salida):

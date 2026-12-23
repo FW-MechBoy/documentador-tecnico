@@ -54,7 +54,7 @@ El OCR no reconoce todo. Por eso el manual no se genera hasta que marcás cada c
 
 ![El panel, mitad en modo claro y mitad en modo oscuro](docs/capturas/modos.es.webp)
 
-Cada manual puede salir en español o en inglés, sin importar el idioma del panel. La transcripción espera audio en español.
+Cada manual puede salir en español o en inglés, sin importar el idioma del panel. El audio puede estar en español o en inglés: el programa lo detecta solo.
 
 ## Con qué está hecho
 
