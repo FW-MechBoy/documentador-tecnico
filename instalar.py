@@ -3,6 +3,7 @@
 Uso: py -3.12 instalar.py
 """
 
+import contextlib
 import locale
 import shutil
 import subprocess
@@ -56,5 +57,6 @@ if __name__ == "__main__":
         decir("La instalación no terminó. El motivo está más arriba.", "Installation did not finish. The reason is above.")
         codigo = 1
     if "--sin-pausa" not in sys.argv and sys.stdin.isatty():
-        input("\nEnter…")
+        with contextlib.suppress(EOFError):  # sin teclado, Windows igual dice que hay una terminal
+            input("\nEnter…")
     sys.exit(codigo)
