@@ -83,6 +83,9 @@ def analizar(tm, vid, profile, log, port, idioma="es"):
     comun.exigir(profile in comun.PERFILES and idioma in comun.IDIOMAS)
     en = idioma == "en"
     guia = profile + ". " + (comun.PERFILES_EN if en else comun.PERFILES)[profile]
+    nombre = privacidad.filtrar(tm)  # suele traer el producto, que en la pantalla se lee mal
+    guia += f"\nTopic: {nombre}. " if en else f"\nTema: {nombre}. "
+    guia += "Spell product names as they are here." if en else "Escribí los productos como figuran acá."
     frames = comun.material(tm, vid) / "frames"
     ajustes = frames.parents[1] / "pantalla.json"
     batches = list(lotes(momentos(tm, vid)))
@@ -97,7 +100,7 @@ def analizar(tm, vid, profile, log, port, idioma="es"):
         key = [
             motor.MODEL,
             motor.SYSTEM_EN if en else motor.SYSTEM,
-            profile,
+            guia,
             previous,
             batch,
             comun.huella(rutas.PATRONES),

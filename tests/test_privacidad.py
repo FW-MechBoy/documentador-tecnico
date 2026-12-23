@@ -28,6 +28,12 @@ class Privacidad(ConTema):
             self.assertEqual(img.size, (200, 80))
             self.assertEqual(img.getpixel((160, 65)), (0, 0, 0))
 
+    def test_tapa_lo_que_ve_una_sola_lectura(self):
+        lecturas = [[(10, 10, 60, 30, "192.0.2.10")], [(100, 60, 150, 80, "192.0.2.11")]]
+        with patch.object(privacidad, "leer_textos", side_effect=lecturas):
+            img = privacidad.tapar(Image.new("RGB", (200, 100), "white"), None)
+        self.assertEqual([img.getpixel(p) for p in ((30, 20), (120, 70), (80, 45))], [(0, 0, 0)] * 2 + [(255, 255, 255)])
+
     def test_usuarios_y_claves(self):
         for s in (
             "--id=Demo",
@@ -75,7 +81,7 @@ class OCR(unittest.TestCase):
     def test_tapa_una_direccion_real(self):
         img = Image.new("RGB", (640, 200), "white")
         ImageDraw.Draw(img).text((40, 80), "192.0.2.10", fill="black", font_size=32)
-        self.assertEqual(privacidad.tapar(img).getpixel((42, 95)), (0, 0, 0))
+        self.assertEqual(privacidad.tapar(img, img.copy()).getpixel((42, 95)), (0, 0, 0))
         self.assertEqual(img.getpixel((600, 20)), (255, 255, 255))
 
 

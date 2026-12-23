@@ -48,6 +48,7 @@ class Analisis(ConTema):
             datos = analisis.analizar_videos("Demo", "v1", "Infraestructura", nada)
         self.assertEqual(ia.call_count, 1)
         self.assertEqual(datos["v1"]["pendientes"], ["Error anterior"])
+        self.assertIn("Tema: Demo.", str(ia.call_args))
 
     def test_varios_videos_en_un_borrador(self):
         self.ia(side_effect=[self.respuesta, {"procesos": [proceso("Segundo", 1)], "pendientes": ["Otro error"]}])

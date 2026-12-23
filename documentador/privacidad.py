@@ -54,7 +54,8 @@ def leer_textos(img, escala=3):
 
         _ocr = RapidOCR()
     grande = img.convert("RGB").resize((img.width * escala, img.height * escala), Image.LANCZOS)
-    resultado, _ = _ocr(np.asarray(grande))
+    # use_cls da vuelta los textos que cree invertidos: en una pantalla no hay, y los que gira quedan ilegibles y sin tapar
+    resultado, _ = _ocr(np.asarray(grande), use_cls=False)
     textos = []
     for puntos, texto, _confianza in resultado or []:
         xs = [p[0] / escala for p in puntos]
@@ -63,9 +64,11 @@ def leer_textos(img, escala=3):
     return textos
 
 
-def tapar(img):
+def tapar(img, original):
+    """Lee la captura realzada y la original: en cada una el OCR se saltea textos distintos."""
+    textos = leer_textos(img) + leer_textos(original)
     dibujo = ImageDraw.Draw(img)
-    for x1, y1, x2, y2, texto in leer_textos(img):
+    for x1, y1, x2, y2, texto in textos:
         if es_sensible(texto):
             dibujo.rectangle((int(x1) - 5, int(y1) - 5, int(x2) + 5, int(y2) + 5), fill="black")
     return img
@@ -99,7 +102,8 @@ def preparar_captura(cuadros, destino, n):
     clave = [comun.huella(f) for f in (origen, rutas.PATRONES, __file__, ajustes) if f != ajustes or ajustes.exists()]
     if not (registro.exists() and salida.exists() and comun.leer(registro) == [*clave, comun.huella(salida)]):
         with Image.open(origen) as original:
-            img = encuadrar(realzar(original.convert("RGB")), origen)
-        tapar(img).save(salida)
+            cruda = original.convert("RGB")
+        img = encuadrar(realzar(cruda), origen)
+        tapar(img, encuadrar(cruda, origen)).save(salida)
         comun.guardar(registro, [*clave, comun.huella(salida)])
     return salida
