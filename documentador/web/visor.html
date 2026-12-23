@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<script>
+// Mismo idioma y modo que el panel
+const EN = {"Nada coincide con la búsqueda.": "Nothing matches the search.", "Esc para cerrar, ← → para moverse": "Esc to close, ← → to move", "Anterior": "Previous", "Siguiente": "Next", "Copiar referencia": "Copy reference", "Generar manual en el panel": "Generate manual in the panel", "Buscar en lo que se dijo…": "Search what was said…", "Clic para ir a ese minuto": "Click to go to that minute", "video": "video", "momentos": "moments", "cuadro": "frame", "(sin diálogo en este tramo)": "(no dialogue in this part)", "de": "of", "Copiado: ": "Copied: "};
+const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const IDIOMA = leer("idioma") || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
+const T = (s) => (IDIOMA === "es" ? s : EN[s] ?? s);
+document.documentElement.lang = IDIOMA;
+document.documentElement.dataset.modo = leer("modo") || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+</script>
+<style>
+:root { --fondo:#f4f6f9; --carta:#fff; --tinta:#1c2733; --suave:#66758a; --linea:#dde3ea; --azul:#1f4e79; --acento:#2b7bb9; --hueco:#eef2f6; --letra:#34414f; --marca:#ffe58a; color-scheme:light; }
+html[data-modo=oscuro] { --fondo:#141b23; --carta:#1c2631; --tinta:#e5ebf0; --suave:#a3b0bc; --linea:#303d4a; --azul:#86bdea; --acento:#4a9ad8; --hueco:#26323e; --letra:#cbd5de; --marca:#6b5716; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.45 "Segoe UI", system-ui, sans-serif; background:var(--fondo); color:var(--tinta); }
+header { position:sticky; top:0; z-index:5; background:var(--carta); border-bottom:1px solid var(--linea); padding:14px 28px 12px; }
+.fila { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+h1 { font-size:20px; margin:0; color:var(--azul); font-weight:600; }
+.meta { color:var(--suave); font-size:13px; }
+.herr { margin-left:auto; display:flex; gap:8px; align-items:center; }
+input[type=search] { width:280px; padding:7px 12px; border:1px solid var(--linea); border-radius:8px; font:inherit; background:var(--carta); color:inherit; }
+.linea { position:relative; height:26px; margin-top:12px; background:var(--hueco); border-radius:6px; cursor:pointer; }
+.linea i { position:absolute; top:5px; width:3px; height:16px; background:var(--acento); border-radius:2px; opacity:.55; }
+.linea i.oculto { opacity:.12; }
+.linea b { position:absolute; bottom:-16px; font-size:11px; color:var(--suave); font-weight:400; transform:translateX(-50%); }
+main { padding:28px; display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:18px; }
+.carta { background:var(--carta); border:1px solid var(--linea); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow .15s, transform .15s; }
+.carta:hover { box-shadow:0 6px 20px rgba(20,40,70,.12); transform:translateY(-2px); }
+.carta[hidden] { display:none; }
+@media (max-width:900px) { #caja.abierta { grid-template-columns:1fr; grid-template-rows:auto 1fr; } #caja aside { max-height:45vh; } }
+.foto { position:relative; cursor:zoom-in; background:var(--hueco); aspect-ratio:1102/620; }
+.foto img { width:100%; height:100%; object-fit:cover; display:block; }
+.hora { position:absolute; left:8px; bottom:8px; background:rgba(15,25,40,.82); color:#fff; font-size:13px; font-weight:600; padding:2px 8px; border-radius:6px; font-variant-numeric:tabular-nums; }
+.texto { padding:10px 14px 12px; font-size:13.5px; color:var(--letra); flex:1; }
+.texto p { margin:0; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.texto .nada { color:var(--suave); font-style:italic; }
+.pie { display:flex; justify-content:space-between; align-items:center; padding:0 14px 10px; font-size:12px; color:var(--suave); }
+.pie button { border:1px solid var(--linea); background:var(--carta); border-radius:6px; padding:3px 9px; font:inherit; cursor:pointer; color:var(--azul); }
+.pie button:hover { background:var(--hueco); }
+mark { color:inherit; background:var(--marca); padding:0 1px; border-radius:2px; }
+#vacio { display:none; padding:60px; text-align:center; color:var(--suave); grid-column:1/-1; }
+#caja { position:fixed; inset:0; background:rgba(10,16,26,.92); display:none; z-index:10; grid-template-columns:1fr 360px; }
+#caja.abierta { display:grid; }
+#caja .grande { display:flex; align-items:center; justify-content:center; padding:24px; min-width:0; }
+#caja img { max-width:100%; max-height:calc(100vh - 48px); border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+#caja aside { background:var(--carta); padding:22px; overflow:auto; }
+#caja aside h2 { margin:0 0 4px; font-size:22px; color:var(--azul); font-variant-numeric:tabular-nums; }
+#caja aside .sub { color:var(--suave); font-size:13px; margin-bottom:14px; }
+#caja aside .dicho { font-size:14.5px; white-space:pre-wrap; }
+#caja .nav { display:flex; gap:8px; margin:16px 0; }
+#caja .nav button { flex:1; padding:8px; border:1px solid var(--linea); border-radius:8px; background:var(--hueco); color:inherit; font:inherit; cursor:pointer; }
+#caja .cerrar { position:absolute; top:12px; left:16px; color:#fff; font-size:13px; opacity:.7; }
+.aviso { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1c2733; color:#fff; padding:8px 16px; border-radius:8px; font-size:13px; opacity:0; transition:opacity .2s; z-index:20; }
+.aviso.ver { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="fila">
+    <h1 id="titulo"></h1>
+    <span class="meta" id="meta"></span>
+    <div class="herr">
+      <input type="search" id="buscar" placeholder="Buscar en lo que se dijo…">
+    </div>
+  </div>
+  <div class="linea" id="linea" title="Clic para ir a ese minuto"></div>
+</header>
+<main id="grilla"><div id="vacio">Nada coincide con la búsqueda.</div></main>
+<div id="caja">
+  <span class="cerrar">Esc para cerrar, ← → para moverse</span>
+  <div class="grande"><img id="cimg" alt=""></div>
+  <aside>
+    <h2 id="chora"></h2>
+    <div class="sub" id="csub"></div>
+    <div class="nav"><button id="cant">Anterior</button><button id="ccop">Copiar referencia</button><button id="csig">Siguiente</button></div>
+    <div class="dicho" id="cdicho"></div>
+  </aside>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>
+const D = __DATOS__;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+if (IDIOMA !== "es") {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode, s = n.data.trim(); if (EN[s] && n.parentNode.tagName !== "SCRIPT") n.data = n.data.replace(s, EN[s]); }
+  for (const a of ["placeholder", "title"]) document.querySelectorAll(`[${a}]`).forEach((x) => x.setAttribute(a, T(x.getAttribute(a))));
+}
+const hhmm = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+$("titulo").textContent = `${D.tema} · video ${D.video.replace("v", "")}`;
+$("meta").textContent = `${D.nombre ? D.nombre + " · " : ""}${hhmm(D.dur)} · ${D.momentos.length} ${T("momentos")}`;
+const ref = (m) => `${D.video}, ${T("cuadro")} ${m.n} (${m.t})`;
+
+// Línea de tiempo
+const linea = $("linea");
+for (let k = 0; k <= D.dur; k += 300) linea.insertAdjacentHTML("beforeend", `<b style="left:${(k / D.dur) * 100}%">${hhmm(k)}</b>`);
+D.momentos.forEach((m, i) => {
+  const t = document.createElement("i");
+  t.style.left = (m.s / D.dur) * 100 + "%";
+  m.tick = t; linea.appendChild(t);
+});
+linea.onclick = (e) => {
+  const s = ((e.clientX - linea.getBoundingClientRect().left) / linea.clientWidth) * D.dur;
+  let mejor = D.momentos.filter((m) => !m.card.hidden).reduce((a, m) => (Math.abs(m.s - s) < Math.abs(a.s - s) ? m : a), { s: 1e9 });
+  if (mejor.card) { mejor.card.scrollIntoView({ behavior: "smooth", block: "center" }); mejor.card.animate([{ outline: "3px solid #2b7bb9" }, { outline: "3px solid transparent" }], 1400); }
+};
+
+// Tarjetas
+const grilla = $("grilla");
+D.momentos.forEach((m, i) => {
+  const c = document.createElement("article");
+  c.className = "carta";
+  c.innerHTML = `<div class="foto"><img loading="lazy" src="visor/t_${String(m.n).padStart(5, "0")}.jpg" alt="${m.t}">
+      <span class="hora">${m.t}</span></div>
+    <div class="texto"><p></p></div>
+    <div class="pie"><span>${T("cuadro")} ${m.n}</span><button>${T("Copiar referencia")}</button></div>`;
+  c.querySelector(".foto").onclick = () => abrir(i);
+  c.querySelector(".pie button").onclick = () => copiar(ref(m));
+  m.card = c; m.p = c.querySelector("p");
+  grilla.insertBefore(c, $("vacio"));
+});
+
+function filtrar() {
+  const q = $("buscar").value.trim().toLowerCase();
+  let vis = 0;
+  D.momentos.forEach((m) => {
+    const ok = (!q || m.texto.toLowerCase().includes(q));
+    m.card.hidden = !ok; m.tick.classList.toggle("oculto", !ok); vis += ok;
+    let h = m.texto ? esc(m.texto) : `<span class="nada">${T("(sin diálogo en este tramo)")}</span>`;
+    if (q && m.texto) h = h.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (x) => `<mark>${x}</mark>`);
+    m.p.innerHTML = h;
+  });
+  $("vacio").style.display = vis ? "none" : "block";
+}
+$("buscar").oninput = filtrar; filtrar();
+
+// Visor grande
+let actual = 0;
+function abrir(i) {
+  actual = i; const m = D.momentos[i];
+  $("cimg").src = `visor/g_${String(m.n).padStart(5, "0")}.jpg`;
+  $("chora").textContent = m.t;
+  $("csub").textContent = `${T("cuadro")} ${m.n}` + ` · ${i + 1} ${T("de")} ${D.momentos.length}`;
+  $("cdicho").textContent = m.texto || T("(sin diálogo en este tramo)");
+  $("caja").classList.add("abierta");
+}
+const visibles = () => D.momentos.map((m, i) => i).filter((i) => !D.momentos[i].card.hidden);
+function mover(d) { const v = visibles(), k = v.indexOf(actual); if (v.length) abrir(v[(k + d + v.length) % v.length]); }
+$("cant").onclick = () => mover(-1); $("csig").onclick = () => mover(1);
+$("ccop").onclick = () => copiar(ref(D.momentos[actual]));
+$("caja").onclick = (e) => { if (e.target.id === "caja" || e.target.classList.contains("grande")) $("caja").classList.remove("abierta"); };
+document.onkeydown = (e) => {
+  if (!$("caja").classList.contains("abierta")) return;
+  if (e.key === "Escape") $("caja").classList.remove("abierta");
+  if (e.key === "ArrowLeft") mover(-1);
+  if (e.key === "ArrowRight") mover(1);
+};
+// Abrir directo un cuadro: visor.html#c391
+const pedido = location.hash.match(/^#c(\d+)$/);
+if (pedido) {
+  const i = D.momentos.findIndex((m) => m.n === +pedido[1]);
+  if (i >= 0) { D.momentos[i].card.scrollIntoView({ block: "center" }); abrir(i); }
+}
+function copiar(t) {
+  navigator.clipboard.writeText(t).then(() => { const a = $("aviso"); a.textContent = T("Copiado: ") + t; a.classList.add("ver"); setTimeout(() => a.classList.remove("ver"), 1600); });
+}
+</script>
+</body>
+</html>

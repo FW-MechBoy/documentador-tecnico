@@ -1,0 +1,14 @@
+# Versiones con las que se probó, en Windows con Python 3.12. / Tested versions, on Windows with Python 3.12.
+faster-whisper==1.2.1
+imageio-ffmpeg==0.8.2
+numpy==2.5.5
+onnxruntime==1.32.0
+pillow==13.0.0
+pymupdf==2.2
+python-docx==1.2.0
+pywin32==312
+rapidocr-onnxruntime==1.4.4
+
+# Whisper en una placa NVIDIA. / Whisper on an NVIDIA card.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40
