@@ -56,6 +56,7 @@ class Borrador(ConTema):
         self.assertEqual(borrador.nueva("Demo", idioma="en")["idioma"], "en")
         self.assertEqual(set(comun.PERFILES), set(comun.PERFILES_EN))
 
+    @patch.object(exportar, "disponible", lambda: True)
     def test_no_genera_sin_mirar(self):
         with patch.object(borrador, "armar") as render:
             with self.assertRaisesRegex(ValueError, "Faltan mirar 3"):
@@ -67,6 +68,7 @@ class Borrador(ConTema):
             )
             render.assert_not_called()
 
+    @patch.object(exportar, "disponible", lambda: True)
     def test_genera_con_zonas(self):
         self.ed["procesos"][0]["pasos"] += self.ed["procesos"].pop()["pasos"]  # un proceso con pasos de dos videos
         self.ed["procesos"][0]["pasos"][1]["sin_captura"] = True
@@ -98,6 +100,7 @@ class Borrador(ConTema):
         manual_docx.armar(d, d / "Manual.docx")
         self.assertEqual(len(Document(d / "Manual.docx").inline_shapes), 2)
 
+    @patch.object(exportar, "disponible", lambda: True)
     def test_imagen_cambiada_se_vuelve_a_mirar(self):
         self.aprobar(self.ed)
         Image.new("RGB", (200, 100), "gray").save(self.dir / "trabajo" / "Demo" / "v1" / "frames" / "f_00001.jpg")
@@ -111,7 +114,7 @@ class Borrador(ConTema):
                 borrador.documento("Demo", n)
 
     @unittest.skipUnless(exportar.disponible(), "Requiere LibreOffice o Word")
-    def test_word_y_pdf(self):
+    def test_docx_y_pdf(self):
         self.aprobar(self.ed)
         d = borrador.documento("Demo", borrador.generar("Demo"))
         self.assertTrue((d / "Manual - Demo.pdf").is_file())
