@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/capturas/portada.en.png" alt="Record your screen. Get the manual. Everything runs on your PC."></p>
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/capturas/portada.en.png">
+  <img src="docs/capturas/portada.en.webp" alt="Record your screen. Get the manual. Local AI: your videos never leave your PC.">
+</picture>
+</p>
 
 <h1 align="center">Technical documenter</h1>
 
@@ -13,30 +18,43 @@
 
 Someone shows a procedure on a video call, it gets recorded, and nobody watches the recording again. This program turns it into an operating manual in DOCX and PDF, with steps, screenshots and checks. Transcription, AI analysis and document building all run on your PC: videos are never uploaded.
 
-![Walkthrough of the four steps: videos, review, hide data and download](docs/capturas/recorrido.en.gif)
+## Four steps
 
-## How it works
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/capturas/paso1.en.webp" alt="Step 1: Videos"><br>Drop in one or more recordings. The program transcribes the audio and picks out the moments when the screen changes.</td>
+<td width="50%" valign="top"><img src="docs/capturas/paso2.en.webp" alt="Step 2: Review"><br>A local AI proposes procedures with their steps and screenshots. You merge, reorder and correct them.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/capturas/paso3.en.webp" alt="Step 3: Hide data"><br>The program covers IPs, email addresses and the names on your list. You look at every screenshot and cover what is left.</td>
+<td width="50%" valign="top"><img src="docs/capturas/paso4.en.webp" alt="Step 4: Download"><br>Out come the DOCX and the PDF, with contents and numbered figures. You give them a final read.</td>
+</tr>
+</table>
 
-| Step | What the program does | What you do |
-| --- | --- | --- |
-| **1. Videos** | Transcribes the audio and picks out the moments when the screen changes | Drop in one or more recordings |
-| **2. Review** | A local AI proposes procedures with their steps and screenshots | Merge, reorder and correct them |
-| **3. Hide data** | Covers IPs, email addresses and the names on your list | Look at every screenshot and cover what is left |
-| **4. Download** | Builds the DOCX and PDF, with contents and numbered figures | Give it a final read |
+## See it run
 
-The panel is available in Spanish and English, light and dark. Each manual can be written in either language. Transcription expects Spanish audio.
+![Walkthrough of the four steps in the panel, ending with the manual open](docs/capturas/recorrido.en.gif)
 
-## Sensitive data is covered before the manual is built
+## Sensitive data is covered first
 
-![The same screen in the recording and in the manual, with the server, address, email and owner covered](docs/capturas/tapado.en.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/capturas/tapado.en.png">
+  <img src="docs/capturas/tapado.en.webp" alt="First the program covers the server, address and email; then a person covers the remaining name">
+</picture>
 
-In this example the program covered the server, address and email on its own. The person's name was covered by hand. OCR does not catch everything, so the manual is not built until you mark every screenshot as checked.
+OCR does not catch everything. That is why the manual is not built until you mark every screenshot as checked.
 
 ## What the manual looks like
 
 [![Two pages of a sample manual](docs/capturas/manual.en.jpg)](docs/ejemplo/manual.en.pdf)
 
 [See the full PDF](docs/ejemplo/manual.en.pdf). The DOCX can be edited in LibreOffice, Google Docs or whatever you use. The application and data in every image are fictional.
+
+## Your way
+
+![The panel, half in light mode and half in dark mode](docs/capturas/modos.en.webp)
+
+Each manual can be written in Spanish or English, whatever language the panel is in. Transcription expects Spanish audio.
 
 ## What it is built with
 

@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/capturas/portada.es.png" alt="Grabás la pantalla. Sale el manual. Todo se procesa en tu PC."></p>
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/capturas/portada.es.png">
+  <img src="docs/capturas/portada.es.webp" alt="Grabás la pantalla. Sale el manual. Con IA local: tus videos no salen de tu PC.">
+</picture>
+</p>
 
 <h1 align="center">Documentador técnico</h1>
 
@@ -13,30 +18,43 @@
 
 Alguien muestra un procedimiento en una videollamada, queda grabado y nadie vuelve a mirar la grabación. Este programa la convierte en un manual operativo en DOCX y PDF, con pasos, capturas y verificación. La transcripción, el análisis con IA y el armado se hacen en tu PC: los videos no se suben a ningún lado.
 
-![Recorrido por los cuatro pasos: videos, revisar, tapar datos y descargar](docs/capturas/recorrido.es.gif)
+## Cuatro pasos
 
-## Cómo funciona
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/capturas/paso1.es.webp" alt="Paso 1: Videos"><br>Arrastrás una o varias grabaciones. El programa transcribe el audio y separa los momentos en que cambia la pantalla.</td>
+<td width="50%" valign="top"><img src="docs/capturas/paso2.es.webp" alt="Paso 2: Revisar"><br>Una IA local propone los procesos, con sus pasos y capturas. Los unís, ordenás y corregís.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/capturas/paso3.es.webp" alt="Paso 3: Tapar datos"><br>El programa tapa IPs, correos y los nombres de tu lista. Mirás cada captura y tapás lo que falte.</td>
+<td width="50%" valign="top"><img src="docs/capturas/paso4.es.webp" alt="Paso 4: Descargar"><br>Sale el DOCX y el PDF, con índice y figuras numeradas. Le das la última leída.</td>
+</tr>
+</table>
 
-| Paso | Qué hace el programa | Qué hacés vos |
-| --- | --- | --- |
-| **1. Videos** | Transcribe el audio y separa los momentos en que cambia la pantalla | Arrastrás una o varias grabaciones |
-| **2. Revisar** | Una IA local propone los procesos, con sus pasos y capturas | Los unís, ordenás y corregís |
-| **3. Tapar datos** | Tapa IPs, correos y los nombres de tu lista | Mirás cada captura y tapás lo que falte |
-| **4. Descargar** | Genera el DOCX y el PDF, con índice y figuras numeradas | Le das la última leída |
+## Miralo andar
 
-El panel está en español e inglés, claro y oscuro. Cada manual puede salir en cualquiera de los dos idiomas. La transcripción espera audio en español.
+![Recorrido por los cuatro pasos en el panel, hasta abrir el manual](docs/capturas/recorrido.es.gif)
 
-## Los datos sensibles se tapan antes de generar
+## Los datos sensibles se tapan antes
 
-![La misma pantalla en la grabación y en el manual, con el servidor, la dirección, el correo y el responsable tapados](docs/capturas/tapado.es.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/capturas/tapado.es.png">
+  <img src="docs/capturas/tapado.es.webp" alt="Primero el programa tapa el servidor, la dirección y el correo; después una persona tapa el nombre que falta">
+</picture>
 
-En este ejemplo, el programa tapó solo el servidor, la dirección y el correo. El nombre de la persona se tapó a mano. El OCR no reconoce todo, y por eso el manual no se genera hasta que marcás cada captura como mirada.
+El OCR no reconoce todo. Por eso el manual no se genera hasta que marcás cada captura como mirada.
 
 ## Cómo queda el manual
 
 [![Dos páginas de un manual de ejemplo](docs/capturas/manual.es.jpg)](docs/ejemplo/manual.es.pdf)
 
 [Ver el PDF completo](docs/ejemplo/manual.es.pdf). El DOCX se edita con LibreOffice, Google Docs o el programa que uses. La aplicación y los datos de todas las imágenes son ficticios.
+
+## A tu gusto
+
+![El panel, mitad en modo claro y mitad en modo oscuro](docs/capturas/modos.es.webp)
+
+Cada manual puede salir en español o en inglés, sin importar el idioma del panel. La transcripción espera audio en español.
 
 ## Con qué está hecho
 
