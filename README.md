@@ -1,27 +1,52 @@
-# Documentador técnico
+<p align="center"><img src="docs/capturas/portada.es.png" alt="Grabás la pantalla. Sale el manual. Todo se procesa en tu PC."></p>
 
-**Español** · [English](README.en.md)
+<h1 align="center">Documentador técnico</h1>
 
-Convierte grabaciones de pantalla en manuales operativos en DOCX y PDF. La transcripción, el análisis con IA y el armado se hacen en tu PC: los videos no se suben a ningún lado.
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-![Panel con los videos preparados](docs/capturas/videos.es.jpg)
+<p align="center">
+  <a href="https://github.com/FW-MechBoy/documentador-tecnico/actions/workflows/pruebas.yml"><img alt="Pruebas" src="https://github.com/FW-MechBoy/documentador-tecnico/actions/workflows/pruebas.yml/badge.svg"></a>
+  <a href="https://www.python.org/downloads/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-2C6A9E"></a>
+  <a href="#qué-necesitás"><img alt="Windows" src="https://img.shields.io/badge/Windows-1F4E79"></a>
+  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/Licencia-MIT-2E7D57"></a>
+</p>
 
-## Qué hace
+Alguien muestra un procedimiento en una videollamada, queda grabado y nadie vuelve a mirar la grabación. Este programa la convierte en un manual operativo en DOCX y PDF, con pasos, capturas y verificación. La transcripción, el análisis con IA y el armado se hacen en tu PC: los videos no se suben a ningún lado.
 
-1. **Videos.** Arrastrás una o varias grabaciones. Whisper las transcribe y se separan los momentos en que cambia la pantalla.
-2. **Revisar.** Una IA local propone los procesos con sus pasos y capturas. Los unís, ordenás y corregís.
-3. **Tapar datos.** El OCR tapa IPs, correos y los nombres de tu lista. Mirás cada captura y tapás lo que falte.
-4. **Descargar.** Genera el DOCX y el PDF, con índice y figuras numeradas. El DOCX se edita con LibreOffice, Google Docs o el programa que uses.
+![Recorrido por los cuatro pasos: videos, revisar, tapar datos y descargar](docs/capturas/recorrido.es.gif)
+
+## Cómo funciona
+
+| Paso | Qué hace el programa | Qué hacés vos |
+| --- | --- | --- |
+| **1. Videos** | Transcribe el audio y separa los momentos en que cambia la pantalla | Arrastrás una o varias grabaciones |
+| **2. Revisar** | Una IA local propone los procesos, con sus pasos y capturas | Los unís, ordenás y corregís |
+| **3. Tapar datos** | Tapa IPs, correos y los nombres de tu lista | Mirás cada captura y tapás lo que falte |
+| **4. Descargar** | Genera el DOCX y el PDF, con índice y figuras numeradas | Le das la última leída |
 
 El panel está en español e inglés, claro y oscuro. Cada manual puede salir en cualquiera de los dos idiomas. La transcripción espera audio en español.
 
-![Revisión de los pasos](docs/capturas/revisar.es.jpg)
+## Los datos sensibles se tapan antes de generar
+
+![La misma pantalla en la grabación y en el manual, con el servidor, la dirección, el correo y el responsable tapados](docs/capturas/tapado.es.png)
+
+En este ejemplo, el programa tapó solo el servidor, la dirección y el correo. El nombre de la persona se tapó a mano. El OCR no reconoce todo, y por eso el manual no se genera hasta que marcás cada captura como mirada.
 
 ## Cómo queda el manual
 
 [![Dos páginas de un manual de ejemplo](docs/capturas/manual.es.jpg)](docs/ejemplo/manual.es.pdf)
 
-[Ver el PDF completo](docs/ejemplo/manual.es.pdf). La aplicación y los datos del ejemplo son ficticios.
+[Ver el PDF completo](docs/ejemplo/manual.es.pdf). El DOCX se edita con LibreOffice, Google Docs o el programa que uses. La aplicación y los datos de todas las imágenes son ficticios.
+
+## Con qué está hecho
+
+| Tarea | Herramienta |
+| --- | --- |
+| Transcripción | Whisper, con faster-whisper |
+| Borrador de los procesos | Qwen 3.8 (27B), con el motor de Ollama |
+| Lectura de las pantallas para tapar datos | RapidOCR |
+| Documentos | python-docx y LibreOffice |
+| Panel | Python, HTML, CSS y JavaScript, sin frameworks |
 
 ## Qué necesitás
 
@@ -34,6 +59,8 @@ El panel está en español e inglés, claro y oscuro. Cada manual puede salir en
 ## Instalación
 
 ```powershell
+git clone https://github.com/FW-MechBoy/documentador-tecnico.git
+cd documentador-tecnico
 py -3.12 instalar.py
 ollama pull qwen3.8:27b
 ```
@@ -50,7 +77,7 @@ El OCR no reconoce todo. Leé el documento completo y mirá cada captura. No com
 
 ## Desarrollo
 
-El programa está hecho en Python; la pantalla es HTML, CSS y JavaScript, sin dependencias. La estructura, las pruebas y las reglas están en [docs/desarrollo.md](docs/desarrollo.md).
+La estructura, las pruebas y las reglas están en [docs/desarrollo.md](docs/desarrollo.md).
 
 ## Licencia
 

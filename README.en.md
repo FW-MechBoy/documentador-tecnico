@@ -1,27 +1,52 @@
-# Technical documenter
+<p align="center"><img src="docs/capturas/portada.en.png" alt="Record your screen. Get the manual. Everything runs on your PC."></p>
 
-[Español](README.md) · **English**
+<h1 align="center">Technical documenter</h1>
 
-Turns screen recordings into operating manuals in DOCX and PDF. Transcription, AI analysis and document building all run on your PC: videos are never uploaded.
+<p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
-![Panel with the prepared videos](docs/capturas/videos.en.jpg)
+<p align="center">
+  <a href="https://github.com/FW-MechBoy/documentador-tecnico/actions/workflows/pruebas.yml"><img alt="Tests" src="https://github.com/FW-MechBoy/documentador-tecnico/actions/workflows/pruebas.yml/badge.svg"></a>
+  <a href="https://www.python.org/downloads/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-2C6A9E"></a>
+  <a href="#requirements"><img alt="Windows" src="https://img.shields.io/badge/Windows-1F4E79"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-2E7D57"></a>
+</p>
 
-## What it does
+Someone shows a procedure on a video call, it gets recorded, and nobody watches the recording again. This program turns it into an operating manual in DOCX and PDF, with steps, screenshots and checks. Transcription, AI analysis and document building all run on your PC: videos are never uploaded.
 
-1. **Videos.** Drop in one or more recordings. Whisper transcribes them and the moments when the screen changes are picked out.
-2. **Review.** A local AI proposes procedures with their steps and screenshots. You merge, reorder and correct them.
-3. **Hide data.** OCR covers IPs, email addresses and the names on your list. You look at every screenshot and cover what is left.
-4. **Download.** Builds the DOCX and PDF files, with contents and numbered figures. The DOCX can be edited in LibreOffice, Google Docs or whatever you use.
+![Walkthrough of the four steps: videos, review, hide data and download](docs/capturas/recorrido.en.gif)
+
+## How it works
+
+| Step | What the program does | What you do |
+| --- | --- | --- |
+| **1. Videos** | Transcribes the audio and picks out the moments when the screen changes | Drop in one or more recordings |
+| **2. Review** | A local AI proposes procedures with their steps and screenshots | Merge, reorder and correct them |
+| **3. Hide data** | Covers IPs, email addresses and the names on your list | Look at every screenshot and cover what is left |
+| **4. Download** | Builds the DOCX and PDF, with contents and numbered figures | Give it a final read |
 
 The panel is available in Spanish and English, light and dark. Each manual can be written in either language. Transcription expects Spanish audio.
 
-![Reviewing the steps](docs/capturas/revisar.en.jpg)
+## Sensitive data is covered before the manual is built
+
+![The same screen in the recording and in the manual, with the server, address, email and owner covered](docs/capturas/tapado.en.png)
+
+In this example the program covered the server, address and email on its own. The person's name was covered by hand. OCR does not catch everything, so the manual is not built until you mark every screenshot as checked.
 
 ## What the manual looks like
 
 [![Two pages of a sample manual](docs/capturas/manual.en.jpg)](docs/ejemplo/manual.en.pdf)
 
-[See the full PDF](docs/ejemplo/manual.en.pdf). The application and data in the sample are fictional.
+[See the full PDF](docs/ejemplo/manual.en.pdf). The DOCX can be edited in LibreOffice, Google Docs or whatever you use. The application and data in every image are fictional.
+
+## What it is built with
+
+| Task | Tool |
+| --- | --- |
+| Transcription | Whisper, through faster-whisper |
+| Drafting the procedures | Qwen 3.8 (27B), on the Ollama engine |
+| Reading screens to hide data | RapidOCR |
+| Documents | python-docx and LibreOffice |
+| Panel | Python, HTML, CSS and JavaScript, no frameworks |
 
 ## Requirements
 
@@ -34,6 +59,8 @@ The panel is available in Spanish and English, light and dark. Each manual can b
 ## Installation
 
 ```powershell
+git clone https://github.com/FW-MechBoy/documentador-tecnico.git
+cd documentador-tecnico
 py -3.12 instalar.py
 ollama pull qwen3.8:27b
 ```
@@ -50,7 +77,7 @@ OCR does not catch everything. Read the whole document and look at every screens
 
 ## Development
 
-The program is written in Python; the interface is HTML, CSS and JavaScript with no dependencies. The code and its comments are in Spanish. Structure, tests and rules are in [docs/development.md](docs/development.md).
+The code and its comments are in Spanish. Structure, tests and rules are in [docs/development.md](docs/development.md).
 
 ## License
 
