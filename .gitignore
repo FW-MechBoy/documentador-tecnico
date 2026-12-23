@@ -8,6 +8,7 @@
 *.wav
 *.docx
 *.pdf
+!/docs/ejemplo/*.pdf
 
 # Entorno / Environment
 /.venv/

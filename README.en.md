@@ -17,6 +17,12 @@ The panel is available in Spanish and English, light and dark. Each manual can b
 
 ![Reviewing the steps](docs/capturas/revisar.en.jpg)
 
+## What the manual looks like
+
+[![Two pages of a sample manual](docs/capturas/manual.en.jpg)](docs/ejemplo/manual.en.pdf)
+
+[See the full PDF](docs/ejemplo/manual.en.pdf). The application and data in the sample are fictional.
+
 ## Requirements
 
 - Windows
@@ -45,3 +51,7 @@ OCR does not catch everything. Read the whole document and look at every screens
 ## Development
 
 The program is written in Python; the interface is HTML, CSS and JavaScript with no dependencies. The code and its comments are in Spanish. Structure, tests and rules are in [docs/development.md](docs/development.md).
+
+## License
+
+[MIT](LICENSE). The libraries it uses have their own; PyMuPDF is under AGPL 3.0, which matters if you distribute a product that includes it.

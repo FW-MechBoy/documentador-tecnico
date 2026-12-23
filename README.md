@@ -17,6 +17,12 @@ El panel está en español e inglés, claro y oscuro. Cada manual puede salir en
 
 ![Revisión de los pasos](docs/capturas/revisar.es.jpg)
 
+## Cómo queda el manual
+
+[![Dos páginas de un manual de ejemplo](docs/capturas/manual.es.jpg)](docs/ejemplo/manual.es.pdf)
+
+[Ver el PDF completo](docs/ejemplo/manual.es.pdf). La aplicación y los datos del ejemplo son ficticios.
+
 ## Qué necesitás
 
 - Windows
@@ -45,3 +51,7 @@ El OCR no reconoce todo. Leé el documento completo y mirá cada captura. No com
 ## Desarrollo
 
 El programa está hecho en Python; la pantalla es HTML, CSS y JavaScript, sin dependencias. La estructura, las pruebas y las reglas están en [docs/desarrollo.md](docs/desarrollo.md).
+
+## Licencia
+
+[MIT](LICENSE). Las bibliotecas que usa tienen las suyas; la de PyMuPDF es AGPL 3.0, a tener en cuenta si distribuís un producto que la incluya.

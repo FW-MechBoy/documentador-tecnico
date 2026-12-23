@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Convierte grabaciones de pantalla en manuales operativos en DOCX y PDF, sin salir de la PC"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
 
 [tool.ruff]
 line-length = 130
