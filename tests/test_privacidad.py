@@ -49,6 +49,16 @@ class Privacidad(ConTema):
         for s in ("Abrir el mapa", "Elegir la opción Exportar", "Rapidez: alta"):
             self.assertNotRegex(s, privacidad.SECRETO)
 
+    def test_no_se_lleva_la_accion_que_sigue(self):
+        for texto, limpio in (
+            ("Ingresar el usuario y hacer clic en Guardar", "Ingresar el <dato> y hacer clic en Guardar"),
+            ("Enter the password and click Save", "Enter the <dato> and click Save"),
+            ("Contraseña: sol y mar", "<dato>"),
+            ("La clave es sol y luna", "La <dato>"),
+            ("Escribir la clave y elegir el usuario ana", "Escribir la <dato> y elegir el <dato>"),
+        ):
+            self.assertEqual(privacidad.filtrar(texto), limpio)
+
     def test_un_nombre_agregado_vale_enseguida(self):
         with tempfile.TemporaryDirectory() as d:
             lista = Path(d) / "patrones.txt"

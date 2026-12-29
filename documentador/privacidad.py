@@ -9,10 +9,12 @@ from PIL import Image, ImageDraw, ImageOps
 
 from documentador import comun, rutas
 
+# Sin «:» ni «=», tapa hasta la acción que sigue: «el usuario y hacer clic en Guardar» no pierde el clic.
+ACCION = r"\s(?:y\s\w+[aei]r|and\s(?:click|press|select|choose|open|enter|type|save))\b"
 SECRETO = re.compile(
     r"(?i)(?:-(?:id|ap|pwd|pass|user)\b|\b(?:id|ap|pwd|pass|user)\s*[=:]).*"
     r"|\b(?:password|passwd|secret|token|api[_ -]?key|contraseña|clave|bearer|usuario|cuenta"
-    r"|username|account|hostname|serial)\b.*"
+    r"|username|account|hostname|serial)\b(?:\s*[=:].*|(?:(?!" + ACCION + r").)*)"
     r"|[\w.+-]+@[\w.-]+|\b(?:\d{1,3}\.){3}\d{1,3}\b|https?://\S+|-----BEGIN .*KEY-----"
 )
 _ocr = None
