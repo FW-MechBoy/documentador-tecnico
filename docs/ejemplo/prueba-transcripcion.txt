@@ -1,0 +1,8 @@
+[00:00-00:03] Abrimos el portal de respaldos y entramos en la sección respaldos.
+[00:04-00:10] Ahí buscamos archivos de ventas, que está en el equipo 192.0.2.10.
+[00:12-00:15] Entramos al respaldo y vemos que el último está completo.
+[00:16-00:19] Ahora hacemos clic en el botón restaurar.
+[00:20-00:25] En destino elegimos carpeta nueva, para no pisar los archivos actuales.
+[00:26-00:30] Escribimos el nombre de la carpeta y hacemos clic en iniciar restauración.
+[00:31-00:32] Listo.
+[00:32-00:40] En restauraciones aparece el mensaje de restauración completada, con 248 archivos y el resultado correcto.

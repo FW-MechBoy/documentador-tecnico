@@ -1,0 +1,53 @@
+{
+  "v1": {
+    "procesos": [
+      {
+        "titulo": "Restauración de respaldo de archivos",
+        "objetivo": "Recuperar un respaldo específico en una carpeta de destino nueva para no sobrescribir archivos actuales.",
+        "donde": "Portal de Respaldos",
+        "verificacion": "La sección Restauraciones muestra el mensaje Restauración completada con la cantidad de archivos y el resultado Correcto.",
+        "pasos": [
+          {
+            "cuadro": 1,
+            "accion": "Seleccionar la opción Respaldos en el menú lateral.",
+            "epigrafe": "Listado de respaldos"
+          },
+          {
+            "cuadro": 11,
+            "accion": "Hacer clic en el nombre del respaldo a restaurar (Archivos de ventas) para ver sus detalles.",
+            "epigrafe": "Detalle del respaldo"
+          },
+          {
+            "cuadro": 11,
+            "accion": "Hacer clic en el botón Restaurar.",
+            "epigrafe": "Detalle del respaldo"
+          },
+          {
+            "cuadro": 15,
+            "accion": "En el cuadro de diálogo Restaurar respaldo, seleccionar Carpeta nueva en el campo Destino.",
+            "epigrafe": "Diálogo de restauración"
+          },
+          {
+            "cuadro": 15,
+            "accion": "Escribir el nombre de la carpeta de destino en el campo Nombre de la carpeta.",
+            "epigrafe": "Diálogo de restauración"
+          },
+          {
+            "cuadro": 15,
+            "accion": "Hacer clic en el botón Iniciar restauración.",
+            "epigrafe": "Diálogo de restauración"
+          },
+          {
+            "cuadro": 23,
+            "accion": "Verificar en la sección Restauraciones el mensaje de restauración completada y el resultado Correcto.",
+            "epigrafe": "Estado de la restauración"
+          }
+        ]
+      }
+    ],
+    "pendientes": [
+      "No se evidencia el proceso de comprobación de integridad de los respaldos.",
+      "No se evidencia el proceso de creación de un respaldo nuevo."
+    ]
+  }
+}

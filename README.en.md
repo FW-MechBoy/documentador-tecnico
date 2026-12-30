@@ -52,6 +52,32 @@ OCR does not catch everything. That is why the manual is not built until you mar
 
 [See the full PDF](docs/ejemplo/manual.en.pdf). The DOCX can be edited in LibreOffice, Google Docs or whatever you use. The application and data in every image are fictional.
 
+## How it works inside
+
+```mermaid
+flowchart LR
+    V[Recording] --> A[Audio] --> W[Whisper] --> F[Data filter<br>on the text]
+    V --> M[Moments when<br>the screen changes]
+    F --> L[Local AI]
+    M -->|not covered| L
+    L --> B[Validated draft]
+    B --> O[OCR covers data<br>in screenshots]
+    O --> H[A person corrects it and<br>checks every screenshot]
+    H --> D[DOCX and PDF]
+```
+
+- **The AI is local** because a screen can show sensitive data. It gets the images uncovered; the narration is filtered first.
+- **The AI's answer is validated**: a step that cites an image that does not exist is not accepted.
+- **Checking the screenshots is mandatory.** The filter does not recognize names of people missing from your list, IPv6 addresses or MAC addresses.
+
+## One full test
+
+With a fictional 62-second video and a synthetic voice, the AI proposed a 7-step procedure with 4 different screenshots. OCR covered the machines, IP addresses and email, but [left a person's name visible](docs/ejemplo/prueba-captura.png), which was covered separately. The screenshot review was simulated with a script.
+
+You can see the [transcript](docs/ejemplo/prueba-transcripcion.txt), the [AI's uncorrected answer](docs/ejemplo/prueba-respuesta.json) and the [resulting manual](docs/ejemplo/prueba.es.pdf), all in Spanish.
+
+The program has already been used for more than six documents. The draft depends on what can be seen and heard in the video, so read it in full before sharing it.
+
 ## Your way
 
 ![The panel, half in light mode and half in dark mode](docs/capturas/modos.en.webp)
@@ -74,7 +100,8 @@ Each manual can be written in Spanish or English, whatever language the panel is
 - [Python 3.12](https://www.python.org/downloads/)
 - [LibreOffice](https://www.libreoffice.org/), for the PDF
 - [Ollama](https://ollama.com/) with the `qwen3.8:27b` model, so the AI can write the draft. Without it you can still use "Write it myself".
-- Tested with an NVIDIA card. Without one, Whisper runs on the processor and takes much longer.
+- About 20 GB free for the models: 17 GB for Qwen and 3 GB for Whisper.
+- Tested with a 24 GB NVIDIA RTX 3090. The minimum was not measured. Without an NVIDIA card, Whisper runs on the processor and takes much longer.
 
 ## Installation
 

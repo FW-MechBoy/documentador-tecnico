@@ -52,6 +52,32 @@ El OCR no reconoce todo. Por eso el manual no se genera hasta que marcás cada c
 
 [Ver el PDF completo](docs/ejemplo/manual.es.pdf). El DOCX se edita con LibreOffice, Google Docs o el programa que uses. La aplicación y los datos de todas las imágenes son ficticios.
 
+## Cómo funciona por dentro
+
+```mermaid
+flowchart LR
+    V[Grabación] --> A[Audio] --> W[Whisper] --> F[Filtro de datos<br>en el texto]
+    V --> M[Momentos en que<br>cambia la pantalla]
+    F --> L[IA local]
+    M -->|sin tapar| L
+    L --> B[Borrador validado]
+    B --> O[OCR tapa datos<br>en las capturas]
+    O --> H[Una persona corrige<br>y mira cada captura]
+    H --> D[DOCX y PDF]
+```
+
+- **La IA es local** porque una pantalla puede mostrar datos sensibles. Las imágenes le llegan sin tapar; la narración, filtrada.
+- **La respuesta de la IA se valida**: si un paso cita una imagen que no existe, no se acepta.
+- **La revisión de las capturas es obligatoria.** El filtro no reconoce nombres de personas que no estén en tu lista, direcciones IPv6 ni direcciones MAC.
+
+## Una prueba completa
+
+Con un video ficticio de 62 segundos y voz sintética, la IA propuso un procedimiento de 7 pasos con 4 capturas distintas. El OCR tapó equipos, direcciones IP y el correo, pero [dejó a la vista el nombre de una persona](docs/ejemplo/prueba-captura.png), que se tapó aparte. La revisión de las capturas se simuló con un script.
+
+Se puede ver la [transcripción](docs/ejemplo/prueba-transcripcion.txt), la [respuesta de la IA sin corregir](docs/ejemplo/prueba-respuesta.json) y el [manual que salió](docs/ejemplo/prueba.es.pdf).
+
+El programa ya se usó con más de seis documentos. El borrador depende de lo que se vea y se escuche en el video, así que leelo completo antes de compartirlo.
+
 ## A tu gusto
 
 ![El panel, mitad en modo claro y mitad en modo oscuro](docs/capturas/modos.es.webp)
@@ -74,7 +100,8 @@ Cada manual puede salir en español o en inglés, sin importar el idioma del pan
 - [Python 3.12](https://www.python.org/downloads/)
 - [LibreOffice](https://es.libreoffice.org/), para el PDF
 - [Ollama](https://ollama.com/) con el modelo `qwen3.8:27b`, para que la IA arme el borrador. Sin él podés usar "Escribirlo yo".
-- Se probó con una placa NVIDIA. Sin ella, Whisper usa el procesador y tarda bastante más.
+- Unos 20 GB libres para los modelos: 17 GB de Qwen y 3 GB de Whisper.
+- Se probó con una NVIDIA RTX 3090 de 24 GB. No se midió el mínimo necesario. Sin placa NVIDIA, Whisper usa el procesador y tarda bastante más.
 
 ## Instalación
 
