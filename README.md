@@ -55,7 +55,7 @@ El OCR no reconoce todo. Por eso el manual no se genera hasta que marcás cada c
 ## Cómo funciona por dentro
 
 ```mermaid
-flowchart LR
+flowchart TB
     V[Grabación] --> A[Audio] --> W[Whisper] --> F[Filtro de datos<br>en el texto]
     V --> M[Momentos en que<br>cambia la pantalla]
     F --> L[IA local]

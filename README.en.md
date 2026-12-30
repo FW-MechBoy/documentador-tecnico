@@ -55,7 +55,7 @@ OCR does not catch everything. That is why the manual is not built until you mar
 ## How it works inside
 
 ```mermaid
-flowchart LR
+flowchart TB
     V[Recording] --> A[Audio] --> W[Whisper] --> F[Data filter<br>on the text]
     V --> M[Moments when<br>the screen changes]
     F --> L[Local AI]
