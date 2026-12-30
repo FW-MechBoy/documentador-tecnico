@@ -18,6 +18,8 @@
 
 Someone shows a procedure on a video call, it gets recorded, and nobody watches the recording again. This program turns it into an operating manual in DOCX and PDF, with steps, screenshots and checks. Transcription, AI analysis and document building all run on your PC: videos are never uploaded.
 
+▶ **[Watch it work in 4 minutes](https://youtu.be/mK6PvsRMNbM)** (in Spanish) · [YouTube channel](https://www.youtube.com/@mechboycloud) · If it helped you, leave a ⭐ so more people can find it.
+
 ## Four steps
 
 <table>

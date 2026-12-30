@@ -18,6 +18,8 @@
 
 Alguien muestra un procedimiento en una videollamada, queda grabado y nadie vuelve a mirar la grabación. Este programa la convierte en un manual operativo en DOCX y PDF, con pasos, capturas y verificación. La transcripción, el análisis con IA y el armado se hacen en tu PC: los videos no se suben a ningún lado.
 
+▶ **[Miralo funcionar en 4 minutos](https://youtu.be/mK6PvsRMNbM)** · [Canal de YouTube](https://www.youtube.com/@mechboycloud) · Si te sirvió, dejá una ⭐ así lo encuentra más gente.
+
 ## Cuatro pasos
 
 <table>
